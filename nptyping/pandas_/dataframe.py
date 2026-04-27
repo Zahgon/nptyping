@@ -88,10 +88,7 @@ class DataFrameMeta(
         return check_structure(structured_dtype, structure, dtype_per_name)
 
     def _get_item(cls, item: Any) -> Tuple[Structure]:
-        if item is Any:
-            return (Any,)
-        cls._check_item(item)
-        return (Structure[getattr(item, "__args__")[0]],)
+        pass
 
     def __str__(cls) -> str:
         structure = cls.__args__[0]
@@ -109,8 +106,7 @@ class DataFrameMeta(
 
     def _check_item(cls, item: Any) -> None:
         # Check if the item is what we expect and raise if it is not.
-        if not hasattr(item, "__args__"):
-            raise InvalidArgumentsError(f"Unexpected argument of type {type(item)}.")
+        pass
 
 
 class DataFrame(NPTypingType, ABC, metaclass=DataFrameMeta):

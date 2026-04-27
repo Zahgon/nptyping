@@ -45,16 +45,13 @@ class StructureMeta(ContainerMeta, implementation="Structure"):
     __args__ = tuple()
 
     def _validate_expression(cls, item: str) -> None:
-        validate_structure_expression(item)
+        pass
 
     def _normalize_expression(cls, item: str) -> str:
-        return normalize_structure_expression(item)
+        pass
 
     def _get_additional_values(cls, item: Any) -> Dict[str, Any]:
-        return {
-            "_type_per_name": create_name_to_type_dict(item),
-            "_has_wildcard": item.replace(" ", "").endswith(",*"),
-        }
+        pass
 
 
 class Structure(NPTypingType, ABC, metaclass=StructureMeta):

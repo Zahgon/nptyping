@@ -39,16 +39,10 @@ class RecArrayMeta(NDArrayMeta, implementation="RecArray"):
     """
 
     def _get_item(cls, item: Any) -> Tuple[Any, ...]:
-        cls._check_item(item)
-        shape, dtype = cls._get_from_tuple(item)
-        return shape, dtype
+        pass
 
     def _get_dtype(cls, dtype_candidate: Any) -> DType:
-        if not issubclass(dtype_candidate, Structure) and dtype_candidate is not Any:
-            raise InvalidArgumentsError(
-                f"Unexpected argument {dtype_candidate}. Expecting a Structure."
-            )
-        return dtype_candidate
+        pass
 
     @property
     def __module__(cls) -> str:

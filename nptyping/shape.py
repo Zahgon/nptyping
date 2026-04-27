@@ -40,15 +40,13 @@ class ShapeMeta(ContainerMeta, implementation="Shape"):
     """
 
     def _validate_expression(cls, item: str) -> None:
-        validate_shape_expression(item)
+        pass
 
     def _normalize_expression(cls, item: str) -> str:
-        return normalize_shape_expression(item)
+        pass
 
     def _get_additional_values(cls, item: Any) -> Dict[str, Any]:
-        dim_strings = get_dimensions(item)
-        dim_string_without_labels = remove_labels(dim_strings)
-        return {"prepared_args": dim_string_without_labels}
+        pass
 
 
 class Shape(NPTypingType, ABC, metaclass=ShapeMeta):

@@ -128,7 +128,7 @@ class SubscriptableMeta(ABCMeta):
     def _get_module(cls, stack: List[FrameInfo], module: str) -> str:
         # The magic below makes Python's help function display a meaningful
         # text with nptyping types.
-        return "typing" if stack[1][3] == "formatannotation" else module
+        pass
 
     def _get_additional_values(
         cls, item: Any  # pylint: disable=unused-argument
@@ -136,7 +136,7 @@ class SubscriptableMeta(ABCMeta):
         # This method is invoked after _get_item and right before returning
         # the result of __getitem__. It can be overridden to provide extra
         # values that are to be set as attributes on the new type.
-        return {}
+        pass
 
     def __getitem__(cls, item: Any) -> type:
         if getattr(cls, "_parameterized", False):
@@ -155,14 +155,7 @@ class SubscriptableMeta(ABCMeta):
     def _create_type(
         cls, args: Tuple[Any, ...], additional_values: Dict[str, Any]
     ) -> type:
-        key = (cls, args)
-        if key not in cls._all_types:
-            cls._all_types[key] = type(
-                cls.__name__,
-                (cls,),
-                {"__args__": args, "_parameterized": True, **additional_values},
-            )
-        return cls._all_types[key]
+        pass
 
 
 class ComparableByArgsMeta(ABCMeta):
@@ -209,20 +202,7 @@ class ContainerMeta(
         ...  # pragma: no cover
 
     def _get_item(cls, item: Any) -> Tuple[Any, ...]:
-        if not isinstance(item, str):
-            raise InvalidArgumentsError(
-                f"Unexpected argument of type {type(item)}, expecting a string."
-            )
-
-        if item in cls._known_expressions:
-            # No need to do costly validations and normalizations if it has been done
-            # before.
-            return (item,)
-
-        cls._validate_expression(item)
-        norm_shape_expression = cls._normalize_expression(item)
-        cls._known_expressions.add(norm_shape_expression)
-        return (norm_shape_expression,)
+        pass
 
     def __subclasscheck__(cls, subclass: Any) -> bool:
         type_match = type(subclass) == type(  # pylint: disable=unidiomatic-typecheck
